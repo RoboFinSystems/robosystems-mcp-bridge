@@ -6,9 +6,20 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
+    # Version updates wait a week after a release, so a compromised publish is
+    # usually caught upstream before it reaches a PR. Security updates skip it.
+    cooldown:
+      default-days: 7
     labels:
       - 'dependencies'
     groups:
+      # @eslint/js peers eslint at the same major (10.x peers ^10.0.0), so the
+      # two only move together: proposed apart on 2026-11-01, eslint 10 merged
+      # (#84) and @eslint/js 10 was closed (#83), leaving the pair split.
+      eslint:
+        patterns:
+          - 'eslint'
+          - '@eslint/js'
       npm-development:
         dependency-type: 'development'
         update-types:
@@ -26,5 +37,14 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
+    cooldown:
+      default-days: 7
     labels:
       - 'dependencies'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
