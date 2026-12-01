@@ -56,5 +56,19 @@
         "type": "stdio"
       }
     }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.robosystems.ai/v1/mcp/graphs",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "An account-wide RoboSystems API key: it reaches every graph the account can. Create one in the app under Settings, API Keys.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
   ]
 }

@@ -175,4 +175,14 @@ describe('the MCP Registry listing', () => {
     )
     expect(key).toMatchObject({ isRequired: true, isSecret: true })
   })
+
+  it('lists the route the bridge forwards to as the hosted way in', () => {
+    expect(listing.remotes).toHaveLength(1)
+    const [remote] = listing.remotes
+    expect(remote.type).toBe('streamable-http')
+    expect(remote.url).toBe(resolveGraphsEndpoint({}))
+    expect(remote.headers).toEqual([
+      expect.objectContaining({ name: 'X-API-Key', isRequired: true, isSecret: true }),
+    ])
+  })
 })
